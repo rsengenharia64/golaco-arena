@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Golaço Arena no tablet</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Golaço Arena para tablet Android"><meta property="og:description" content="Toque para baixar o jogo no tablet. Grátis, sem anúncios e funciona sem internet."><meta property="og:image" content="https://rsengenharia64.github.io/golaco-arena/capa.jpg"><meta name="theme-color" content="#7a1236">
+<link rel="icon" href="../icone-192.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@500;700&display=swap">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#7a1236;color:#fff;font:500 19px/1.4 Barlow,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}main{width:100%;max-width:520px;text-align:center}img{width:150px;height:150px;border-radius:32px}h1{font:800 60px/.9 "Barlow Condensed","Arial Narrow",sans-serif;margin:16px 0 8px}p{margin:8px 0 18px}.b{display:block;padding:20px;border-radius:8px;background:#ff4f1f;color:#fff;font-weight:700;font-size:24px;text-decoration:none;margin:12px 0}.c{background:#ffc52e;color:#2b0d1c}ol{list-style:none;padding:0;margin:20px 0;text-align:left;counter-reset:n}li{counter-increment:n;display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #fff4}li::before{content:counter(n);flex:none;width:42px;height:42px;border-radius:50%;background:#ffc52e;color:#2b0d1c;font-weight:700;display:flex;align-items:center;justify-content:center}small{opacity:.9;font-size:16px}.b:focus-visible{outline:3px solid #fff}[hidden]{display:none}</style></head><body><main>
+<img src="../icone-512.png" alt=""><h1>Golaço Arena</h1><p id="s">Jogo para tablet e celular Android</p>
+<a class="b c" id="cr" hidden>Abrir no Chrome para baixar</a>
+<a class="b" id="d" href="../golaco-arena.apk" download="Golaco-Arena.apk">Baixar no tablet</a>
+<ol id="p"><li><span>Quando o download terminar, toque em <b>Abrir</b> no aviso.</span></li><li><span>Toque em <b>Instalar</b>. Só na primeira vez, o Android pede para <b>permitir</b> o navegador.</span></li></ol>
+<small>Sem anúncios, sem compras e sem nenhuma permissão. Funciona sem internet.</small>
+<a class="b c" id="j" href="../" hidden>Jogar no navegador</a></main>
+<script>
+{const $=i=>document.getElementById(i),u=navigator.userAgent,a=/Android/.test(u),dentro=/Instagram|FBAN|FBAV|WhatsApp|TikTok|; wv\)/.test(u);
+if(!a){$('s').textContent='Este aplicativo é só para Android. Abra este endereço no tablet, ou jogue aqui mesmo pelo navegador.';$('j').hidden=false}
+else if(dentro){$('cr').hidden=false;$('cr').href='intent://rsengenharia64.github.io/golaco-arena/tablet/#Intent;scheme=https;package=com.android.chrome;end';$('d').hidden=true}
+else{let foi=false;try{foi=sessionStorage.apk}catch(e){}$('d').onclick=()=>$('s').textContent='Baixando o jogo';if(!foi)setTimeout(()=>{try{sessionStorage.apk=1}catch(e){}$('d').click();$('d').textContent='Baixar de novo'},700)}}
+</script></body></html>

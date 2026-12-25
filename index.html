@@ -523,7 +523,7 @@ document.getElementById('ldl').onclick=()=>{guarda.set('golacoAbrindo','');if(wi
 window.LEVE=guarda.get('golacoLeve')=='1'||guarda.get('golacoAbrindo')=='1'; // travou na última vez: abre leve
 const puxa=(u,ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.append(e)};
 function abre(){msg.textContent='Montando o estádio';bar.style.width='75%';setTimeout(()=>{guarda.set('golacoAbrindo','1');try{iniciar()}catch(e){console.error(e);return falha('Não consegui abrir o 3D neste aparelho.')}
- bar.style.width='100%';tela.hidden=true;setTimeout(()=>guarda.set('golacoAbrindo',''),5000);if(!window.VOZ)puxa('voz.js?v=6',()=>{try{window.__g.N.load('g')}catch(e){}},()=>{})},80)}
+ bar.style.width='100%';tela.hidden=true;setTimeout(()=>guarda.set('golacoAbrindo',''),5000);if(!window.VOZ)puxa('voz.js?v=7',()=>{try{window.__g.N.load('g')}catch(e){}},()=>{})},80)}
 let n=0;const motor=()=>window.THREE?abre():puxa('three.min.js',abre,()=>n++<2?setTimeout(motor,900):falha('A internet caiu no meio. Toque para tentar de novo.'));
 document.getElementById('c').addEventListener('webglcontextlost',e=>{e.preventDefault();falha('O aparelho ficou sem memória de vídeo.')});
 setTimeout(motor,30)}
@@ -536,15 +536,15 @@ const pas=l=>l.map(([i,t])=>`<div class="pas">${i}<p>${t}</p></div>`).join('');
 const copia=async b=>{try{await navigator.clipboard.writeText(U);b.textContent='Link copiado'}catch(e){b.textContent='Copie o endereço acima'}};
 function tela(h,extra){q('infoIn').innerHTML=h+(extra||'')+'<button class="go" id="insOk">Voltar</button>';['menu','pick','how'].forEach(i=>q(i).hidden=true);q('info').hidden=false;q('info').scrollTop=0;q('insOk').onclick=()=>{q('info').hidden=true;q('menu').hidden=false};const c=q('insCp');if(c)c.onclick=()=>copia(c)}
 const end=`<p style="user-select:text;-webkit-user-select:text;overflow-wrap:anywhere;color:var(--sun);font-weight:700">${U}</p>`,cp='<button class="go p" id="insCp">Copiar o link</button>';
-function baixar(){if(ev){ev.prompt();ev.userChoice.finally(()=>ev=null);return}
+function baixar(){if(ev&&!and){ev.prompt();ev.userChoice.finally(()=>ev=null);return}
  if(!app)return tela('<h2>Baixar o jogo</h2><p>O ícone é instalado a partir do endereço do jogo. Abra este link no navegador do aparelho e toque em <b>Baixar o jogo</b>:</p>'+end,cp+`<a class="go" style="text-decoration:none" href="${U}">Abrir o link</a>`);
- if(dentro)return tela('<h2>Abra no navegador</h2><p>Você está dentro de outro aplicativo, e ele não deixa instalar.</p>'+pas([[pts,'Toque no menu ou no ícone de navegador deste aplicativo.'],[nav,`Escolha abrir no <b>${ios?'Safari':'Chrome'}</b>. Se não achar, copie o link e cole lá.`]])+end,cp);
+ if(dentro&&!and)return tela('<h2>Abra no navegador</h2><p>Você está dentro de outro aplicativo, e ele não deixa instalar.</p>'+pas([[pts,'Toque no menu ou no ícone de navegador deste aplicativo.'],[nav,`Escolha abrir no <b>${ios?'Safari':'Chrome'}</b>. Se não achar, copie o link e cole lá.`]])+end,cp);
  if(ios)return tela('<h2>Baixar no '+(/iPhone/.test(ua)?'iPhone':'iPad')+'</h2>'+pas([[comp,'Toque em <b>Compartilhar</b> na barra do Safari. Se não aparecer, toque antes nos três pontinhos.'],[mais,'Role a lista e toque em <b>Adicionar à Tela de Início</b>.'],[ok,'Toque em <b>Adicionar</b>. O ícone aparece junto dos seus aplicativos.']]));
- if(and)return tela('<h2>Baixar no Android</h2>'+pas([[pts,'No Chrome, toque nos <b>três pontinhos</b> no alto da tela.'],[mais,'Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.'],[ok,'Confirme. O ícone aparece junto dos seus aplicativos.']]));
+ if(and){location.href=U+'tablet/';return}
  tela('<h2>Baixar no computador</h2>'+pas([[pc,'No Chrome ou no Edge, clique no ícone de <b>instalar</b>, no fim da barra de endereço.'],[pts,'Se ele não aparecer, abra o menu do navegador e procure <b>Instalar Golaço Arena</b>.'],[ok,'No Mac com Safari, use o menu <b>Arquivo</b> e depois <b>Adicionar ao Dock</b>.']])+end,cp)}
 q('mIns').onclick=baixar;
 q('mEnv').onclick=async()=>{const t={title:'Golaço Arena',text:'Joga aí o Golaço Arena, futebol 3D com narração, de graça. Abra e toque em Baixar o jogo:',url:U+'#baixar'};if(app&&navigator.share)try{await navigator.share(t);return}catch(e){if(e.name=='AbortError')return}tela('<h2>Enviar link</h2><p>Mande este endereço. Funciona em celular, tablet e computador:</p>'+end,cp)};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});addEventListener('appinstalled',()=>q('mIns').parentNode.hidden=true);
 if(app&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
-if(location.hash=='#baixar'&&!ja){const w=setInterval(()=>{if(window.__g){clearInterval(w);setTimeout(()=>{if(!q('menu').hidden){if(ev)tela('<h2>Baixar o jogo</h2><p>Instale para ter o ícone na tela e jogar até sem internet.</p>','<button class="go p" id="insJa">Instalar agora</button>'),q('insJa').onclick=baixar;else baixar()}},700)}},200)}}
+if(location.hash=='#baixar'&&!ja){const w=setInterval(()=>{if(window.__g){clearInterval(w);setTimeout(()=>{if(!q('menu').hidden){if(ev&&!and)tela('<h2>Baixar o jogo</h2><p>Instale para ter o ícone na tela e jogar até sem internet.</p>','<button class="go p" id="insJa">Instalar agora</button>'),q('insJa').onclick=baixar;else baixar()}},700)}},200)}}
 </script></body></html>
