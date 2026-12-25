@@ -531,7 +531,7 @@ document.getElementById('ldl').onclick=()=>{guarda.set('golacoAbrindo','');if(wi
 {const g=guarda.get('golacoLeve'),fraco=/leve/.test(location.hash)||/Android/.test(navigator.userAgent)&&((navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4);window.LEVE=g=='1'||guarda.get('golacoAbrindo')=='1'||g!='0'&&fraco} // travou na última vez: abre leve
 const puxa=(u,ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.append(e)};
 function abre(){msg.textContent='Montando o estádio';bar.style.width='75%';setTimeout(()=>{guarda.set('golacoAbrindo','1');try{iniciar()}catch(e){console.error(e);return falha('Não consegui abrir o 3D neste aparelho.')}
- bar.style.width='100%';tela.hidden=true;setTimeout(()=>guarda.set('golacoAbrindo',''),5000);if(!window.VOZ)puxa('voz.js?v=8',()=>{try{window.__g.N.load('g')}catch(e){}},()=>{})},80)}
+ bar.style.width='100%';tela.hidden=true;setTimeout(()=>guarda.set('golacoAbrindo',''),5000);if(!window.VOZ)puxa('voz.js?v=9',()=>{try{window.__g.N.load('g')}catch(e){}},()=>{})},80)}
 let n=0;const motor=()=>window.THREE?abre():puxa('three.min.js',abre,()=>n++<2?setTimeout(motor,900):falha('A internet caiu no meio. Toque para tentar de novo.'));
 document.getElementById('c').addEventListener('webglcontextlost',e=>{e.preventDefault();falha('O aparelho ficou sem memória de vídeo.')});
 setTimeout(motor,30)}
@@ -554,5 +554,5 @@ q('mIns').onclick=baixar;
 q('mEnv').onclick=async()=>{const t={title:'Golaço Arena',text:'Joga aí o Golaço Arena, futebol 3D com narração, de graça. Abra e toque em Baixar o jogo:',url:U+'#baixar'};if(app&&navigator.share)try{await navigator.share(t);return}catch(e){if(e.name=='AbortError')return}tela('<h2>Enviar link</h2><p>Mande este endereço. Funciona em celular, tablet e computador:</p>'+end,cp)};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});addEventListener('appinstalled',()=>q('mIns').parentNode.hidden=true);
 if(app&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
-if(location.hash=='#baixar'&&!ja){const w=setInterval(()=>{if(window.__g){clearInterval(w);setTimeout(()=>{if(!q('menu').hidden){if(ev&&!and)tela('<h2>Baixar o jogo</h2><p>Instale para ter o ícone na tela e jogar até sem internet.</p>','<button class="go p" id="insJa">Instalar agora</button>'),q('insJa').onclick=baixar;else baixar()}},700)}},200)}}
+if(location.hash=='#baixar'&&!ja&&!and){const w=setInterval(()=>{if(window.__g){clearInterval(w);setTimeout(()=>{if(!q('menu').hidden){if(ev&&!and)tela('<h2>Baixar o jogo</h2><p>Instale para ter o ícone na tela e jogar até sem internet.</p>','<button class="go p" id="insJa">Instalar agora</button>'),q('insJa').onclick=baixar;else baixar()}},700)}},200)}}
 </script></body></html>
