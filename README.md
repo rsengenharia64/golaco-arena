@@ -4,4 +4,4 @@ Futebol 3D original em português, com narração, para jogar no navegador e ins
 
 Jogar: https://rsengenharia64.github.io/golaco-arena/
 
-Seleções, jogadores e marcas são fictícios. Motor 3D: three.js (MIT). Voz sintética: Kokoro 82M (Apache 2.0).
+Jogo independente, sem ligação com federações ou marcas. Jogadores, uniformes e patrocinadores são fictícios. Motor 3D: three.js (MIT). Voz sintética: Kokoro 82M (Apache 2.0).
